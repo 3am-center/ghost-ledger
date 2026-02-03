@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+.lucia/
+
+# Build outputs
+dist/
+.output/
+.vercel/output/
+out/
+build/
+*.tsbuildinfo
+
+# Cloudflare Workers / Wrangler
+.wrangler/
+.dev.vars
+wrangler.toml.bak
+
+# Bun
+bun.lockb
+bun.lock
+# bun.lock # Bun 1.2+ uses text lockfile by default, usually kept in git
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# IDEs
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs
+/npm-debug.log*
+/yarn-debug.log*
+/yarn-error.log*
+/pnpm-debug.log*
+
+# Project specific
+debug_snapshot*.txt
+apps/workers/data/

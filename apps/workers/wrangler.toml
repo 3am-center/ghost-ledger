@@ -1,0 +1,43 @@
+name = "ghost-ledger"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+CANONICAL_WINDOW_SECONDS = "60"
+XRPL_RPC_URL = "https://s.devnet.rippletest.net:51234"
+XRPL_NETWORK = "devnet"
+PAYCHAN_SETTLE_DELAY = "120"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ghost-ledger"
+database_id = "ghost-ledger"
+
+[[queues.producers]]
+binding = "USAGE_EVENTS"
+queue = "usage-events"
+
+[[queues.producers]]
+binding = "XRPL_JOBS"
+queue = "xrpl-jobs"
+
+[[queues.consumers]]
+queue = "usage-events"
+max_batch_size = 25
+
+[[queues.consumers]]
+queue = "xrpl-jobs"
+max_batch_size = 10
+
+[[durable_objects.bindings]]
+name = "HOUR_AGGREGATOR"
+class_name = "HourAggregator"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["HourAggregator"]
+
+[triggers]
+crons = ["*/1 * * * *"]

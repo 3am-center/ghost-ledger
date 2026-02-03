@@ -1,0 +1,27 @@
+{
+  "name": "@ghost-ledger/workers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev src/index.ts --local --persist-to ./data",
+    "deploy": "wrangler deploy",
+    "build": "wrangler deploy --dry-run",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "env": "for var in CANONICAL_WINDOW_SECONDS XRPL_HOT_WALLET_SEED; do dotenv -p $var | wrangler secret put \"$var\"; done",
+    "db:reset": "rm -rf ./data && HOME=$PWD bun x wrangler d1 migrations apply ghost-ledger --local --persist-to ./data"
+  },
+  "dependencies": {
+    "hono": "latest",
+    "xrpl": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "dotenv-cli": "^11.0.0",
+    "typescript": "5.6.3",
+    "vitest": "latest",
+    "wrangler": "latest"
+  }
+}
